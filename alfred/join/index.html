@@ -40,7 +40,10 @@
 </div>
 <script>
 (function () {
-  var p = new URLSearchParams(location.search).get("p") || "";
+  // Payload kommt im #Fragment (neu) oder als ?p= (alte Links) —
+  // der Server sieht ihn nie, Browser verarbeiten ihn lokal.
+  var p = new URLSearchParams(location.hash.slice(1)).get("p") ||
+      new URLSearchParams(location.search).get("p") || "";
   var deep = "alfred://join?p=" + p;
   document.getElementById("open").href = deep;
   try {
