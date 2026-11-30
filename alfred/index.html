@@ -98,6 +98,14 @@ h2{font-size:26px;font-weight:680;letter-spacing:-.01em;text-align:center}
 .offer .p{margin-left:auto;text-align:right;white-space:nowrap}
 .offer .p b{font-size:15px;color:var(--accent)}
 .offer .p s{display:block;font-size:11px;color:var(--dim)}
+/* What's new */
+.wn{max-width:640px;margin:26px auto 0;background:var(--card);border:1px solid var(--border);border-radius:20px;
+  padding:18px 22px;box-shadow:0 1px 3px rgba(26,29,33,.05)}
+.wn .v{display:inline-block;font-size:12px;font-weight:600;color:var(--accent);background:var(--soft);border-radius:999px;padding:2px 10px}
+.wn ul{list-style:none;margin-top:10px}
+.wn li{font-size:14.5px;color:var(--dim);padding:7px 0 7px 24px;position:relative;border-bottom:1px solid var(--border)}
+.wn li:last-child{border-bottom:none}
+.wn li::before{content:"";position:absolute;left:5px;top:14px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
 /* Privacy + footer */
 .privacy{background:var(--card);border:1px solid var(--border);border-radius:22px;padding:26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
 .privacy h3{font-size:16px;font-weight:640}
@@ -198,6 +206,11 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0 50px}
   </div>
 </section>
 
+<section class="wrap" id="whatsnew" hidden>
+  <h2>Was ist neu</h2>
+  <div class="wn"><span class="v" id="wn-ver"></span><ul id="wn-list"></ul></div>
+</section>
+
 <section class="wrap">
   <h2>Was noch kommt</h2>
   <p class="sub">Geplant, aber noch nicht fertig. Reihenfolge und Umfang können sich ändern.</p>
@@ -217,5 +230,17 @@ footer{text-align:center;color:var(--dim);font-size:13px;padding:30px 0 50px}
 </section>
 
 <footer>Alfred ist ein privates Projekt und nicht im Play Store erhältlich.</footer>
+<script>
+(function(){
+  var wn=document.getElementById("whatsnew");
+  fetch("releases/version.json",{cache:"no-store"}).then(function(r){return r.ok?r.json():null}).then(function(v){
+    if(!v||!v.whatsNew||!v.whatsNew.length)return;
+    document.getElementById("wn-ver").textContent="Version "+v.versionName;
+    var ul=document.getElementById("wn-list");
+    v.whatsNew.forEach(function(n){var li=document.createElement("li");li.textContent=n;ul.appendChild(li)});
+    wn.hidden=false;
+  }).catch(function(){});
+})();
+</script>
 </body>
 </html>

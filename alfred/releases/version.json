@@ -1,19 +1,26 @@
 {
-  "versionCode": 3,
-  "versionName": "0.1.2",
-  "apk": "alfred-3.apk.enc",
-  "apkSha256": "038f434b2bb75ec55d919ac8c042cd1df1134399bb7980a964dce67ae09b18da",
-  "iv": "uFnLUUbynmmp+9Uo",
+  "versionCode": 4,
+  "versionName": "0.1.3",
+  "apk": "alfred-4.apk.enc",
+  "apkSha256": "38a89533df8ee06369f1a541c47271095c2467cc1c538727dbddc499cc07f9de",
+  "iv": "nPT6lKStVka+cELH",
   "keyForApp": {
-    "iv": "Tt6U8nOGVGLXj4uH",
-    "ct": "tGHgsN7wrJGeZLXhL08G9/ld2V9nx8eXJh9PSwdVmgl+kYg8LTK2Hs3Y1rfLw8s8"
+    "iv": "O8mLD66JEb553lyu",
+    "ct": "CwN+YveOjipWjspPnDcWQqYW9plI4NPcfMc97zM3HAvVfgmINC6jkPou6ChDBwWw"
   },
   "keyForPassword": {
-    "salt": "cPjZZ6ZAKL6OLgQqhNbeww==",
+    "salt": "SWgbyRUeMak6G3i+pE9kGA==",
     "iterations": 600000,
-    "iv": "jtwibden23sLjook",
-    "ct": "cJb6RhUqhwuATm+dS+J3Np3FntCfy1akFlZUN4EoC4RUXmgAti4P0wXQ/e169ezi"
+    "iv": "OqDyp34d4PVrhswV",
+    "ct": "OO1tEE4Wlr4PPPO+bcOjcWsmBQNSQrsj5bBZJHG9ef/OR7HSpXVx9HKEFEOA+Ayr"
   },
+  "whatsNew": [
+    "Essensplan: Mahlzeiten für diese und nächste Woche planen, mit Vorschau im Infocenter",
+    "Neuer Hintergrund mit Alfred-Wasserzeichen (Schnurrbart, Monokel und Melone)",
+    "Einkaufsliste: Absturz beim „+\" behoben, Eintrag bearbeiten scrollt jetzt über die Tastatur",
+    "Einkaufsliste: Wischgesten entfernt — keine versehentlichen Löschungen beim Scrollen mehr",
+    "Aktualisieren durch Ziehen nur noch ganz oben am Listenanfang"
+  ],
   "lock": {
     "epoch": 0,
     "salt": "xBv2cBpmDQHh2S3u7ZSonw==",
